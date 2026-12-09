@@ -1,128 +1,116 @@
 <a name="top"></a>
-
-<p align="center">
-  <img src="screenshots/save-logo.png" width="420" alt="Save Sync logo">
-</p>
-
+<p align="center"><img src="screenshots/save-logo.png" width="420" alt="Save Sync logo"></p>
 <h1 align="center">Save Sync</h1>
 
 ![Version](https://img.shields.io/badge/version-1.6.1-blue)
 ![Platform](https://img.shields.io/badge/platform-Batocera%20%7C%20KNULLI%20%7C%20Recalbox-orange)
+![License](https://img.shields.io/badge/license-MIT-green)
 
-**RU** · [English below ↓](#english)
+[![Скачать Save Sync](https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-Save%20Sync-4CAF50?style=for-the-badge&logo=github)](https://github.com/1DeX6/save-sync/releases/latest)
 
-Облачная синхронизация игровых сохранений и избранного, загрузка и выгрузка ROM, загрузка по публичным ссылкам и автоматическое отслеживание обновлений игровых сборников для ретро-приставок и портативных консолей на **Batocera**, **KNULLI** и **Recalbox**.
+**RU** · [English ↓](#english)
 
-Сохранились на одном устройстве — включили другое — продолжаете с того же места. Работает в фоне, не мешает игровому процессу. Управлять можно как с самого устройства (через меню в SSH), так и через веб-интерфейс в браузере.
+<p align="center">
+  <a href="#ru-features">Возможности</a> · <a href="#ru-screenshots">Скриншоты</a> · <a href="#ru-installation">Установка</a> · <a href="#ru-sync">Синхронизация</a> · <a href="#ru-roms">ROM</a> · <a href="#ru-catalog">Каталоги игр</a> · <a href="#ru-faq">FAQ</a>
+</p>
 
-*Проверено: Batocera 43.1, Recalbox 10.1.1, KNULLI Scarab*
+## Начните играть на одном устройстве — продолжите на другом
 
----
+Играйте на одном устройстве и продолжайте на другом без ручного переноса сохранений. Используйте любое количество устройств в любом сочетании поддерживаемых систем.
 
-## Что умеет
+**Save Sync** объединяет игровые устройства на Batocera, KNULLI и Recalbox через ваше облако. Он автоматически синхронизирует игровой прогресс, помогает управлять коллекцией ROM и следить за обновлениями игровых сборников.
 
-- Автоматически синхронизирует сохранения с облаком по протоколу **WebDAV** (через [rclone](https://rclone.org/))
-- Синхронизация при включении и при выходе из игры, всегда в обе стороны: сохранение, изменённое на одном устройстве, уходит в облако и скачивается на остальные
-- Удаление тоже синхронизируется — стёрли сохранение на одном устройстве, оно исчезнет из облака и удалится с остальных устройств
-- Можно играть на нескольких устройствах сразу: прогресс не перезаписывается вслепую, а если одно и то же сохранение изменили на разных устройствах, остаётся более новая версия, а более старую можно хранить копией (по умолчанию 3 дня, можно выключить)
-- На устройство скачиваются только сохранения тех систем, ромы которых есть на устройстве. Для остальных систем сохранения остаются в облаке и не занимают место на устройстве
-- **Избранное**: синхронизация отметок избранных игр между устройствами
-- **Экспериментальный фильтр**: не скачивать сохранения игр, ROM которых достоверно отсутствует на устройстве
-- Сохранения портов PortMaster синхронизируются автоматически — только сами сохранения, без данных игры и настроек экрана
-- **Прежние версии сохранений**: перед тем как сохранение в облаке заменится или удалится, его прежняя версия сохраняется — её можно вернуть в веб-интерфейсе (по умолчанию 7 дней и до 3 версий каждого файла)
-- **Сохранения по играм** в веб-интерфейсе: системы → игры → страница игры со статусом синхронизации, сохранениями, быстрыми сохранениями и прежними версиями
-- **Незакрытая игра**: если игру не закрыли на одном устройстве (например, выключили его посреди игры), остальные предупредят, что прогресс оттуда мог не дойти до облака
-- **Несколько устройств в одном веб-интерфейсе**: список всех устройств с Save Sync, переход на любое одним нажатием
-- Копирование и загрузка ромов — выгрузить коллекцию в облако или скачать оттуда ромы (и целые системы), которых ещё нет локально
-- Загрузка ромов по публичной ссылке (Яндекс.Диск, Облако Mail.ru, pCloud, Nextcloud / ownCloud, archive.org) или прямой ссылке на файл — сразу на устройство или в облако: можно выбрать отдельные файлы и папки, взять нужные игры из zip-архива, распаковать .zip / .7z / .rar
-- **Каталог игр**: сборник игр с `gamelist.xml` можно открыть как каталог — с обложками и описаниями, выбрать игры и медиа, а игры сразу появятся в списке с картинками, без скрапинга
-- **Отслеживание сборников**: автоматическая проверка сохранённых сборников и уведомления о новых и обновлённых играх
-- Не нужно постоянно включённое устройство: не требуется, чтобы оба девайса были онлайн одновременно, и не нужен отдельный сервер или NAS — только обычный облачный WebDAV-аккаунт
-- Работает с любым числом устройств в любом сочетании систем
+*Проверено: Batocera 43.1, Recalbox 10.1.1, KNULLI Scarab.*
 
-## Как работает синхронизация
+## Почему Save Sync?
 
-При каждой синхронизации устройство и облако сравниваются с тем, как всё выглядело в прошлый раз, и переносится только то, что изменилось:
+**Настройте один раз — дальше просто играйте.** Save Sync работает автоматически в фоновом режиме, не требует сложной настройки и установки дополнительных приложений.
 
-| Что произошло | Что будет |
-|---|---|
-| Сохранение изменили на одном устройстве | новая версия уходит в облако и скачивается на остальные устройства |
-| Сохранение удалили на одном устройстве | оно удаляется из облака и с остальных устройств |
-| Сохранение изменили на разных устройствах | остаётся более новая версия |
+**Свобода выбора устройств.** Используйте любое количество устройств в любом сочетании поддерживаемых систем.
 
-Перед тем как сохранение в облаке заменится или удалится, его прежняя версия переносится в папку `GameSaves_savesync/history` в облаке — её можно вернуть (см. «Прежние версии сохранений» ниже).
+**Независимость устройств.** Не нужен отдельный сервер, NAS или постоянно включённый компьютер. Устройствам не обязательно быть онлайн одновременно.
 
-**Включили устройство** — забирает сохранения, изменённые на других устройствах. Если играли на другом, прогресс уже будет здесь.
+**Всё в одном месте.** Синхронизация сохранений, управление ROM, загрузка игровых сборников и отслеживание их обновлений объединены в одном инструменте.
 
-**Вышли из игры** — отправляет то, что изменилось на этом устройстве, и забирает изменённое на других. Как именно — зависит от настройки «Синхронизация» (центр управления, пункт 9, или веб-интерфейс):
+<a name="ru-features"></a>
 
-| Режим | После игры |
-|---|---|
-| **Только при изменениях** (по умолчанию) | если сохранения на устройстве менялись — синхронизация как в режиме «После каждой игры»; если не менялись, облако не запрашивается, а изменения с других устройств придут при включении устройства или после игры, в которой сохранения изменятся |
-| **После каждой игры** | отправляются и загружаются изменения и удаления, без полного списка файлов в облаке. Подходит для игры на нескольких устройствах |
-| **Полная** | сверяется весь список файлов в облаке, включая добавленные в облако вручную. Самая медленная |
+## Возможности
 
-При включении устройства и ручном запуске синхронизация всегда полная.
+### Синхронизация игровых сохранений
 
-**Переименовали сохранение** — например, эмулятор сдвинул слоты быстрых сохранений после удаления одного из них. Файл от 1 МБ переименовывается прямо в облаке, без повторной отправки.
+Сохранитесь, выйдите из игры и дождитесь завершения синхронизации. При следующем включении другого устройства изменённые сохранения будут загружены из облака.
 
-**Удалили сохранение** — при следующей синхронизации (например, при выходе из игры) оно удалится из облака, а на других устройствах — при их следующей синхронизации. Чтобы не ждать, зайдите в любую игру и выйдите.
+- **Автоматическая двусторонняя синхронизация** внутриигровых и быстрых сохранений при включении устройства и выходе из игры. Передаются изменения в обе стороны.
+- **Синхронизация удалений:** удалённое сохранение исчезает из облака и с остальных устройств при их следующей синхронизации.
+- **Разрешение конфликтов:** если одно сохранение изменено на разных устройствах, остаётся более новая версия, а старую можно сохранить в конфликтной копии (по умолчанию 3 дня).
+- **История сохранений:** перед заменой или удалением облачного файла сохраняется его прежняя версия (по умолчанию 7 дней и до 3 версий каждого файла). Версии можно восстановить через веб-интерфейс.
+- **Выборочная синхронизация:** сохранения систем, в которые не играют на устройстве, остаются в облаке. Системы также можно исключать вручную.
+- **Экспериментальный фильтр по играм:** не скачивает сохранения, если ROM достоверно отсутствует на устройстве.
+- **Избранное:** синхронизация отметок избранных игр между устройствами.
+- **PortMaster:** автоматическая синхронизация сохранений портов без данных игр и настроек экрана.
+- **Незакрытые игры:** предупреждение, если прогресс с другого устройства мог не попасть в облако из-за незавершённой игровой сессии.
+- **Любое количество устройств** в любом сочетании поддерживаемых систем.
 
-**Одно и то же сохранение изменили на разных устройствах** — остаётся более новая версия, а более старую можно хранить копией в папке `GameSaves_savesync/conflicts` в облаке, с именем устройства и датой, например `snes/Zelda.srm.KNULLI-3f2a.2026-09-27_18-40-00`. Во время синхронизации ничего не спрашивается: в лог попадёт строка о конфликте, на экране (Batocera и KNULLI) появится уведомление, а в веб-интерфейсе во вкладке «Сохранения» — блок «Конфликты сохранений», где другую версию можно вернуть или удалить. Возвращённая версия станет текущей на всех устройствах, а текущая тоже сохранится в конфликтах, так что выбор можно отменить; если игра запущена, сначала выйдите из неё. Сколько дней хранить такие копии, задаётся в настройке «Копии при конфликтах» (веб-интерфейс или центр управления): по умолчанию 3 дня, 0 — не хранить. Срок считается с момента конфликта, а старые копии удаляет при своей синхронизации любое устройство, где копии включены. Устройство с настройкой 0 копий не делает и чужие копии не трогает.
+### Управление ROM и игровыми коллекциями
 
-**Какие сохранения синхронизируются** — только систем, в которые играют на этом устройстве: если для системы здесь есть ромы или её сохранения уже лежат на устройстве. Сохранения остальных систем остаются в облаке и сюда не скачиваются; появились ромы — система подключится при следующей синхронизации, и сохранения из облака придут первыми. Любую систему можно исключить вручную, а системы, у которых сохранения есть только в облаке, показываются в списке исключений с пометкой «только в облаке».
+Храните ROM в облаке и загружайте нужные игры на свои устройства. Делитесь своими игровыми коллекциями через публичные ссылки облачного хранилища и загружайте коллекции других пользователей.
 
-**Избранное** — включается в настройках синхронизации. Передаются только отметки избранного, не число запусков и не время игры. На Recalbox изменения отправляются после перезагрузки.
+- Резервное копирование и восстановление ROM: отдельные игры или целые системы.
+- Перенос обложек, видео и описаний игр.
+- Поддержка многодисковых игр и сопутствующих файлов при ручной передаче.
 
-**Фильтрация сохранений по играм (экспериментально)** — отключена по умолчанию. Дополняет фильтр по системам: если ROM достоверно отсутствует, его сохранение не скачивается. Облачные сохранения из-за фильтра не удаляются; выгрузка локальных сохранений не блокируется.
+### Каталоги игр и отслеживание обновлений
 
-**Прежние версии сохранений** — прежняя версия хранится выбранное число дней (по умолчанию 7) и не больше выбранного числа версий каждого файла (по умолчанию 3); лишние удаляются при синхронизации, раз в день. Настраивается в центре управления (пункт 11 «Прежние версии») или в веб-интерфейсе («Прежние версии сохранений» и «Количество версий сохранений»). Вернуть версию можно в веб-интерфейсе: вкладка «Сохранения» → система → игра → «Прежние версии» → «Вернуть». Выбранная версия станет текущей на всех устройствах, а текущая тоже сохранится в прежних версиях.
+Вставьте публичную ссылку, откройте сборник, выберите игры и скачайте их на устройство или прямо в облако.
 
-**Незакрытая игра** — при запуске игры устройство оставляет в облаке отметку, а при выходе из игры убирает её. Если устройство выключили посреди игры, отметка остаётся: остальные устройства при включении покажут на экране (Batocera и KNULLI) предупреждение вида «⚠ На KNULLI-3f2a не закрыта игра Zelda (snes) с 05.11 18:25», а в веб-интерфейсе игра будет отмечена. Синхронизацию это не останавливает — только подсказывает, что прогресс с того устройства мог не дойти до облака. Отметка снимается, когда то устройство включится и синхронизируется, или когда эту игру запустят и закроют на другом устройстве.
+- Загрузка по публичным ссылкам Яндекс.Диска, Облака Mail.ru, pCloud, Nextcloud / ownCloud, Internet Archive и прямым ссылкам на файлы.
+- Выбор отдельных файлов и папок, извлечение нужных игр из ZIP-архивов и распаковка ZIP, 7z и RAR при наличии необходимых инструментов.
+- Каталоги с `gamelist.xml`: обложки, описания и медиа без дополнительного скрапинга. Поддерживаются также сборники без готового списка игр.
+- Поиск игр, фильтрация по жанру, числу игроков и наличию на устройстве, сортировка по названию, году и размеру.
+- Просмотр обложек, изображений, видео, описаний и руководств к играм; выборочная загрузка игр и медиа.
+- Сохранение ссылок на любимые сборники для быстрого повторного открытия.
+- Автоматическое отслеживание новых и обновлённых игр в сохранённых сборниках с уведомлениями даже при закрытом веб-интерфейсе (кроме фонового отслеживания ZIP-сборников).
 
-> **Совет:** чтобы сохранения переходили между устройствами, выбирайте для системы одно и то же ядро (эмулятор) на всех устройствах. Разные ядра — например, для PS1 или N64 — хранят сохранения в разных форматах и под разными именами, и другое ядро их просто не увидит.
+### Управление через веб-интерфейс
+
+Управляйте сохранениями, игровыми коллекциями и настройками Save Sync через веб-интерфейс с компьютера, смартфона или планшета.
+
+- Просматривайте список устройств с Save Sync и переключайтесь между ними.
+- Открывайте сохранения по системам и играм, просматривайте статус синхронизации, внутриигровые и быстрые сохранения.
+- Восстанавливайте предыдущие версии и конфликтные копии.
+- Запускайте синхронизацию, отслеживайте её состояние и просматривайте журнал.
+
+## Ваше облако — ваш выбор
+
+Ваши сохранения остаются под вашим контролем. Save Sync использует выбранное вами облачное хранилище с поддержкой WebDAV через [rclone](https://rclone.org/).
+
+Поддерживаются Яндекс.Диск, Облако Mail.ru, pCloud, Koofr, Nextcloud / ownCloud, Fastmail Files, Mega и другие совместимые WebDAV-хранилища.
+
+Для Яндекс.Диска, Облака Mail.ru и Fastmail нужен **пароль приложения**, а не обычный пароль от аккаунта — установщик подскажет, где его создать для выбранного сервиса.
+
+<a name="ru-screenshots"></a>
 
 ## Скриншоты
 
 ![Веб-интерфейс](screenshots/web.png)
 
-![](screenshots/save-back.jpg)
+![Сохранения](screenshots/save-back.jpg)
 
-![Вкладка «Ромы» в веб-интерфейсе](screenshots/roms.jpg)
+![ROM](screenshots/roms.jpg)
 
-![](screenshots/roms-system.jpg)
+![Игровая система](screenshots/roms-system.jpg)
 
-![](screenshots/roms-catalog.jpg)
+![Каталог](screenshots/roms-catalog.jpg)
 
 ![Центр управления](screenshots/control-panel.jpg)
 
-## Поддерживаемые облака
-
-Подойдёт любое хранилище с поддержкой WebDAV, включая:
-
-- Яндекс.Диск
-- Облако Mail.ru
-- pCloud
-- Koofr
-- Nextcloud / OwnCloud (свой сервер)
-- Fastmail Files
-- Mega
-
-Для Яндекса, Mail.ru и Fastmail нужен **пароль приложения**, а не обычный пароль от аккаунта — установщик подскажет, где его создать для выбранного сервиса.
-
-**Сменить облако** можно в любой момент без переустановки — пункт 18 «Сменить облако» в центре управления. Скрипт проверит подключение и предложит два варианта:
-
-- **Сделать облако копией этого устройства** — для первого устройства: сохранения в новом облаке станут такими же, как здесь
-- **Объединить сохранения с облаком** — для остальных устройств: чужие сохранения скачаются, свои загрузятся, ничего не удалится
-
-Старое облако при этом не меняется, а его настройки сохраняются в `rclone.conf.bak`. **Вернуться к прежнему облаку** можно без повторного ввода данных:
-
-- в центре управления — пункт 18 → «Вернуться к прежнему»
-- в веб-интерфейсе — вкладка «Настройки», первый пункт «Облако»
-
-Облака при этом меняются местами, так что между двумя сервисами можно переключаться туда и обратно. Переносятся только сохранения: прежние версии и копии при конфликтах остаются в старом облаке. Перед переключением проверяется подключение: если прежнее облако не отвечает, ничего не меняется, а на экране будет понятная причина. При переключении из веб-интерфейса сохранения объединяются с облаком — ничего не удаляется. Во время синхронизации или загрузки переключение не выполняется.
+<a name="ru-installation"></a>
 
 ## Установка
+
+**Установите → подключите облако → играйте.** Установите Save Sync на каждое устройство и настройте одно облачное хранилище. Для переноса прогресса используйте совместимые ROM и ядра эмуляторов.
+
+Скачайте установщик из [Releases](https://github.com/1DeX6/save-sync/releases).
 
 **1. Скопируйте `install_sync.sh` на устройство**
 
@@ -136,7 +124,7 @@
 \\knulli\share\system\     (KNULLI)
 \\recalbox\share\system\   (Recalbox)
 ```
-Или через FTP (логин `root`, пароль `linux` для Batocera/KNULLI, `recalboxroot` для Recalbox), в папку `system/`.
+Или через FTP (логин `root`, пароль `linux` для Batocera/KNULLI, `recalboxroot` для Recalbox; если пароль не менялся), в папку `system/`.
 
 **2. Подключитесь по SSH**
 ```bash
@@ -209,6 +197,52 @@ http://IP_АДРЕС_УСТРОЙСТВА:8080
 
 Веб-интерфейс принимает команды только со своей страницы: сторонний сайт, открытый в браузере, не сможет им управлять.
 
+<a name="ru-sync"></a>
+
+## Как работает синхронизация
+
+При каждой синхронизации устройство и облако сравниваются с тем, как всё выглядело в прошлый раз, и переносится только то, что изменилось:
+
+| Что произошло | Что будет |
+|---|---|
+| Сохранение изменили на одном устройстве | новая версия уходит в облако и скачивается на остальные устройства |
+| Сохранение удалили на одном устройстве | оно удаляется из облака и с остальных устройств |
+| Сохранение изменили на разных устройствах | остаётся более новая версия |
+
+Перед тем как сохранение в облаке заменится или удалится, его прежняя версия переносится в папку `GameSaves_savesync/history` в облаке — её можно вернуть (см. «Прежние версии сохранений» ниже).
+
+**Включили устройство** — забирает сохранения, изменённые на других устройствах. Если играли на другом, прогресс уже будет здесь.
+
+**Вышли из игры** — отправляет то, что изменилось на этом устройстве, и забирает изменённое на других. Как именно — зависит от настройки «Синхронизация» (центр управления, пункт 9, или веб-интерфейс):
+
+| Режим | После игры |
+|---|---|
+| **Только при изменениях** (по умолчанию) | если сохранения на устройстве менялись — синхронизация как в режиме «После каждой игры»; если не менялись, облако не запрашивается, а изменения с других устройств придут при включении устройства или после игры, в которой сохранения изменятся |
+| **После каждой игры** | отправляются и загружаются изменения и удаления, без полного списка файлов в облаке. Подходит для игры на нескольких устройствах |
+| **Полная** | сверяется весь список файлов в облаке, включая добавленные в облако вручную. Самая медленная |
+
+При включении устройства и ручном запуске синхронизация всегда полная.
+
+**Переименовали сохранение** — например, эмулятор сдвинул слоты быстрых сохранений после удаления одного из них. Файл от 1 МБ переименовывается прямо в облаке, без повторной отправки.
+
+**Удалили сохранение** — при следующей синхронизации (например, при выходе из игры) оно удалится из облака, а на других устройствах — при их следующей синхронизации. Чтобы не ждать, зайдите в любую игру и выйдите.
+
+**Одно и то же сохранение изменили на разных устройствах** — остаётся более новая версия, а более старую можно хранить копией в папке `GameSaves_savesync/conflicts` в облаке, с именем устройства и датой, например `snes/Zelda.srm.KNULLI-3f2a.2026-09-27_18-40-00`. Во время синхронизации ничего не спрашивается: в лог попадёт строка о конфликте, на экране (Batocera и KNULLI) появится уведомление, а в веб-интерфейсе во вкладке «Сохранения» — блок «Конфликты сохранений», где другую версию можно вернуть или удалить. Возвращённая версия станет текущей на всех устройствах, а текущая тоже сохранится в конфликтах, так что выбор можно отменить; если игра запущена, сначала выйдите из неё. Сколько дней хранить такие копии, задаётся в настройке «Копии при конфликтах» (веб-интерфейс или центр управления): по умолчанию 3 дня, 0 — не хранить. Срок считается с момента конфликта, а старые копии удаляет при своей синхронизации любое устройство, где копии включены. Устройство с настройкой 0 копий не делает и чужие копии не трогает.
+
+**Какие сохранения синхронизируются** — только систем, в которые играют на этом устройстве: если для системы здесь есть ромы или её сохранения уже лежат на устройстве. Сохранения остальных систем остаются в облаке и сюда не скачиваются; появились ромы — система подключится при следующей синхронизации, и сохранения из облака придут первыми. Любую систему можно исключить вручную, а системы, у которых сохранения есть только в облаке, показываются в списке исключений с пометкой «только в облаке».
+
+**Избранное** — включается в настройках синхронизации. Передаются только отметки избранного, не число запусков и не время игры. На Recalbox изменения отправляются после перезагрузки.
+
+**Фильтрация сохранений по играм (экспериментально)** — отключена по умолчанию. Дополняет фильтр по системам: если ROM достоверно отсутствует, его сохранение не скачивается. Облачные сохранения из-за фильтра не удаляются; выгрузка локальных сохранений не блокируется.
+
+**Прежние версии сохранений** — прежняя версия хранится выбранное число дней (по умолчанию 7) и не больше выбранного числа версий каждого файла (по умолчанию 3); лишние удаляются при синхронизации, раз в день. Настраивается в центре управления (пункт 11 «Прежние версии») или в веб-интерфейсе («Прежние версии сохранений» и «Количество версий сохранений»). Вернуть версию можно в веб-интерфейсе: вкладка «Сохранения» → система → игра → «Прежние версии» → «Вернуть». Выбранная версия станет текущей на всех устройствах, а текущая тоже сохранится в прежних версиях.
+
+**Незакрытая игра** — при запуске игры устройство оставляет в облаке отметку, а при выходе из игры убирает её. Если устройство выключили посреди игры, отметка остаётся: остальные устройства при включении покажут на экране (Batocera и KNULLI) предупреждение вида «⚠ На KNULLI-3f2a не закрыта игра Zelda (snes) с 05.11 18:25», а в веб-интерфейсе игра будет отмечена. Синхронизацию это не останавливает — только подсказывает, что прогресс с того устройства мог не дойти до облака. Отметка снимается, когда то устройство включится и синхронизируется, или когда эту игру запустят и закроют на другом устройстве.
+
+> **Совет:** чтобы сохранения переходили между устройствами, выбирайте для системы одно и то же ядро (эмулятор) на всех устройствах. Разные ядра — например, для PS1 или N64 — хранят сохранения в разных форматах и под разными именами, и другое ядро их просто не увидит.
+
+<a name="ru-roms"></a>
+
 ## Ромы в веб-интерфейсе
 
 Во вкладке «Ромы» у каждой системы видно число игр на устройстве и в облаке; системы без игр не показываются. Систему можно открыть как каталог — с обложками, поиском и фильтрами, как каталог по ссылке (см. ниже). Если игры системы есть и на устройстве, и в облаке, переключатель «Устройство / Облако» показывает ту или другую сторону: из облака отмеченные игры скачиваются на устройство, с устройства — выгружаются в облако, вместе с медиа и записями в `gamelist.xml`.
@@ -230,6 +264,8 @@ http://IP_АДРЕС_УСТРОЙСТВА:8080
 - Мелкие файлы (до 2 МБ: медиа каталога, небольшие ромы) скачиваются по три одновременно, большие файлы и архивы для распаковки — по одному
 
 Доступно в веб-интерфейсе и в центре управления (пункт «Скачать по публичной ссылке»).
+
+<a name="ru-catalog"></a>
 
 ## Каталог игр
 
@@ -254,6 +290,20 @@ http://IP_АДРЕС_УСТРОЙСТВА:8080
 Для сохранённого сборника можно включить периодическую проверку. Она выполняется в фоне, даже когда веб-интерфейс закрыт. При обнаружении новых или обновлённых игр появляется уведомление и колокольчик с их количеством рядом со ссылкой. Удалённые игры в это число не входят.
 
 В настройках отслеживания доступны периодичность, время последней проверки, количество игр, ручная проверка с отменой и сброс отметок. Для ZIP-сборников доступна проверка при открытии, но не периодическое фоновое отслеживание.
+
+## Смена облака и возврат
+
+**Сменить облако** можно в любой момент без переустановки — пункт 18 «Сменить облако» в центре управления. Скрипт проверит подключение и предложит два варианта:
+
+- **Сделать облако копией этого устройства** — для первого устройства: сохранения в новом облаке станут такими же, как здесь
+- **Объединить сохранения с облаком** — для остальных устройств: чужие сохранения скачаются, свои загрузятся, ничего не удалится
+
+Старое облако при этом не меняется, а его настройки сохраняются в `rclone.conf.bak`. **Вернуться к прежнему облаку** можно без повторного ввода данных:
+
+- в центре управления — пункт 18 → «Вернуться к прежнему»
+- в веб-интерфейсе — вкладка «Настройки», первый пункт «Облако»
+
+Облака при этом меняются местами, так что между двумя сервисами можно переключаться туда и обратно. Переносятся только сохранения: прежние версии и копии при конфликтах остаются в старом облаке. Перед переключением проверяется подключение: если прежнее облако не отвечает, ничего не меняется, а на экране будет понятная причина. При переключении из веб-интерфейса сохранения объединяются с облаком — ничего не удаляется. Во время синхронизации или загрузки переключение не выполняется.
 
 ## Диагностика
 
@@ -311,6 +361,8 @@ Recalbox:
 Для подтверждения нужно ввести «да». Скрипт спросит, оставить ли `sync.conf` для будущей установки, затем остановит веб-интерфейс и синхронизацию и удалит папку `save_sync`, хук выхода из игры, строки автозагрузки и лог. Свои строки в `custom.sh` / `custom_service` остаются.
 
 Не удаляются: сохранения и ромы на устройстве, всё, что лежит в облаке, и сам `install_sync.sh` — его можно удалить вручную.
+
+<a name="ru-faq"></a>
 
 ## Частые вопросы
 
@@ -407,139 +459,130 @@ Recalbox:
 
 </details>
 
-## Благодарности
+## Обратная связь
 
-Синхронизация построена поверх [rclone](https://rclone.org/), который и делает всю работу по передаче данных через WebDAV.
+Сообщения об ошибках и предложения по улучшению приветствуются через [Issues](https://github.com/1DeX6/save-sync/issues) и Pull Requests.
 
-Багрепорты и предложения — через Issues / Pull Requests.
+## Лицензия и благодарности
+
+Save Sync распространяется под лицензией MIT.
+
+Для передачи данных через WebDAV используется [rclone](https://rclone.org/).
 
 ---
-
 <a name="english"></a>
-
-<p align="center">
-  <img src="screenshots/save-logo.png" width="420" alt="Save Sync logo">
-</p>
-
+<p align="center"><img src="screenshots/save-logo.png" width="420" alt="Save Sync logo"></p>
 <h1 align="center">Save Sync</h1>
 
 ![Version](https://img.shields.io/badge/version-1.6.1-blue)
 ![Platform](https://img.shields.io/badge/platform-Batocera%20%7C%20KNULLI%20%7C%20Recalbox-orange)
+![License](https://img.shields.io/badge/license-MIT-green)
 
-**EN** · [Русский выше ↑](#top)
+[![Download Save Sync](https://img.shields.io/badge/Download-Save%20Sync-4CAF50?style=for-the-badge&logo=github)](https://github.com/1DeX6/save-sync/releases/latest)
 
-Cloud synchronization of game saves and favorites, ROM uploads and downloads, downloading from public links, and automatic monitoring of game collection updates for retro gaming handhelds and consoles running **Batocera**, **KNULLI**, or **Recalbox**.
+[Русский ↑](#top) · **EN**
 
-Save on one device, turn on another, keep playing from where you left off. Runs quietly in the background — no interruption to your gaming session. Manage everything from the device itself or from a browser on your phone/PC.
+<p align="center">
+  <a href="#en-features">Features</a> · <a href="#en-screenshots">Screenshots</a> · <a href="#en-installation">Installation</a> · <a href="#en-sync">Synchronization</a> · <a href="#en-roms">ROMs</a> · <a href="#en-catalog">Game catalogs</a> · <a href="#en-faq">FAQ</a>
+</p>
 
-*Tested on: Batocera 43.1, Recalbox 10.1.1, KNULLI Scarab*
+## Play on one device. Continue on another.
 
----
+Play on one device and continue on another without manually transferring saves. Use any number of devices in any combination of supported systems.
 
-## What it does
+**Save Sync** connects your Batocera, KNULLI and Recalbox devices through your own cloud storage. It automatically syncs game progress, helps manage ROM collections and keeps track of collection updates.
 
-- Automatically syncs your save files to the cloud over **WebDAV**, using [rclone](https://rclone.org/) under the hood
-- Syncs on boot and on game exit, always both ways: a save changed on one device is uploaded to the cloud and downloaded to your other devices
-- Deletions sync too — delete a save on one device, and it disappears from the cloud and is removed from your other devices
-- Play on several devices at once: progress is never blindly overwritten, and if the same save was changed on different devices, the newer version is kept and the older one can be stored as a copy (3 days by default, can be turned off)
-- Only the saves of systems whose ROMs are on the device are downloaded to it. For other systems the saves stay in the cloud and take no space on the device
-- **Favorites**: sync favorite game flags across devices
-- **Experimental filter**: skip downloading saves for games whose ROM is known to be absent on the device
-- PortMaster port saves sync automatically — only the saves themselves, not game data or screen settings
-- **Previous versions of saves**: before a save in the cloud is replaced or deleted, its previous version is kept — restore it from the web interface (7 days and up to 3 versions of each file by default)
-- **Saves by game** in the web interface: systems → games → a game page with the sync status, saves, save states and previous versions
-- **A game left open**: if a game was not closed on one device (it was switched off mid-game, for example), the others warn that its progress may not have reached the cloud
-- **Several devices in one web interface**: a list of all devices with Save Sync, jump to any of them with one tap
-- ROM copying and downloading — upload your collection to the cloud, or pull down ROMs (and whole systems) you don't have locally yet
-- Download ROMs from a public link (Yandex Disk, Mail.ru Cloud, pCloud, Nextcloud / ownCloud, archive.org) or a direct link to a file — straight to the device or the cloud: pick individual files and folders, take just the games you want out of a zip, unpack .zip / .7z / .rar
-- **Game catalog**: a collection with a `gamelist.xml` can be opened as a catalog with covers and descriptions — pick games and media, and the games show up in the list with artwork right away, no scraping
-- **Collection monitoring**: automatically check saved collections and notify about new and updated games
-- No always-on device needed: your devices don't have to be online at the same time, and there's no dedicated server or NAS to run — just a regular cloud WebDAV account
-- Works with any number of devices, in any mix of systems
+*Tested on: Batocera 43.1, Recalbox 10.1.1, KNULLI Scarab.*
 
-## How syncing works
+## Why Save Sync?
 
-On every sync the device and the cloud are compared with how things looked last time, and only what changed is transferred:
+**Set it up once, then just play.** Save Sync runs automatically in the background without requiring complex setup or additional applications.
 
-| What happened | What happens next |
-|---|---|
-| A save was changed on one device | the new version is uploaded to the cloud and downloaded to your other devices |
-| A save was deleted on one device | it is deleted from the cloud and from your other devices |
-| A save was changed on different devices | the newer version is kept |
+**Freedom to choose your devices.** Use any number of devices in any combination of supported systems.
 
-Before a save in the cloud is replaced or deleted, its previous version is moved to the `GameSaves_savesync/history` cloud folder — it can be restored (see "Previous versions of saves" below).
+**Device independence.** No dedicated server, NAS or always-on computer is required. Your devices do not need to be online at the same time.
 
-**Turn on a device** — it pulls saves changed on other devices. If you played on another one, that progress is already here.
+**Everything in one place.** Save synchronization, ROM management, game collection downloads, and collection update monitoring are combined in one tool.
 
-**Exit a game** — sends what changed on this device and pulls what changed on others. How exactly depends on the "Sync" setting (control panel, item 9, or the web interface):
+<a name="en-features"></a>
 
-| Mode | After a game |
-|---|---|
-| **Only when changed** (default) | if the saves on this device changed — a sync as in "After every game"; if they did not, the cloud is not contacted, and changes from other devices arrive at boot or after a game in which the saves change |
-| **After every game** | changes and deletions are sent and downloaded, without listing all cloud files. Good if you play on several devices |
-| **Full** | the whole list of cloud files is compared, including files added to the cloud by hand. The slowest |
+## Features
 
-At boot and on a manual run the sync is always full.
+### Game save synchronization
 
-**Rename a save** — for example, the emulator shifted the save-state slots after one was deleted. A file from 1 MB is renamed right in the cloud, without sending it again.
+Save, exit the game and wait for syncing to finish. Turn on another device to receive your updated saves.
 
-**Delete a save** — it's removed from the cloud on the next sync (for example when you exit a game), and from other devices on their next sync. Launch and quit any game to sync right away.
+- **Automatic two-way synchronization** of in-game saves and save states on boot and game exit. Changes are transferred in both directions.
+- **Deletion synchronization:** deleted saves are removed from the cloud and other devices during their next sync.
+- **Conflict resolution:** when the same save changes on different devices, the newer version wins and the older version can be kept as a conflict copy (3 days by default).
+- **Save history:** before a cloud file is replaced or deleted, its previous version is retained (7 days and up to 3 versions per file by default). Versions can be restored through the web interface.
+- **Selective synchronization:** saves for systems not played on the device remain in the cloud. Systems can also be excluded manually.
+- **Experimental per-game filter:** skips downloading saves when the corresponding ROM is confirmed absent from the device.
+- **Favorites:** synchronize favorite game flags across devices.
+- **PortMaster:** automatically sync port saves without game data or display settings.
+- **Games left open:** warnings when progress from another device may not have reached the cloud because a game session was not closed.
+- **Any number of devices** in any combination of supported systems.
 
-**The same save changed on different devices** — the newer version is kept, and the older one can be stored as a copy in the `GameSaves_savesync/conflicts` cloud folder, named with the device and date, e.g. `snes/Zelda.srm.KNULLI-3f2a.2026-09-27_18-40-00`. Nothing is asked during the sync: a line about the conflict goes to the log, an on-screen notification appears (Batocera and KNULLI), and the "Saves" tab of the web interface shows a "Save conflicts" block where the other version can be restored or deleted. The restored version becomes the current one on all devices, and the current one is kept with the conflicts too, so the choice can be undone; if the game is running, exit it first. How many days such copies are kept is the "Conflict copies" setting (web interface or control panel): 3 days by default, 0 means don't keep. The age counts from the moment of the conflict, and old copies are removed during its sync by any device that keeps copies. A device set to 0 makes no copies and leaves the copies of other devices alone.
+### ROM and game collection management
 
-**Which saves are synced** — only those of systems you play on this device: the system has ROMs here, or its saves are already on the device. Saves of other systems stay in the cloud and are not downloaded here; once ROMs appear, the system joins the next sync and the cloud saves come down first. Any system can be excluded manually, and systems whose saves exist only in the cloud are listed among the exclusions with an "only in the cloud" badge.
+Keep ROMs in the cloud and download the games you need to your devices. Share your game collections through public cloud storage links and download collections shared by other users.
 
-**Previous versions of saves** — a previous version is kept for the chosen number of days (7 by default) and no more than the chosen number of versions of each file (3 by default); the rest are removed during a sync, once a day. Set it in the control panel (item 11 "Previous versions") or the web interface ("Previous versions of saves" and "Number of save versions"). Restore a version in the web interface: "Saves" tab → system → game → "Previous versions" → "Restore". The chosen version becomes the current one on all devices, and the current one is kept in the previous versions too.
+- Back up and restore ROMs: individual games or entire systems.
+- Transfer artwork, videos and game descriptions.
+- Support for multi-disc games and companion files during manual transfers.
 
-**A game left open** — when a game starts, the device leaves a mark in the cloud, and removes it when you exit the game. If the device was switched off mid-game, the mark stays: at boot the other devices show an on-screen warning (Batocera and KNULLI) like "⚠ Zelda (snes) was not closed on KNULLI-3f2a since 05.11 18:25", and the game is marked in the web interface. This does not stop the sync — it only tells you that the progress from that device may not have reached the cloud. The mark goes away when that device is switched on and syncs, or when the same game is started and closed on another device.
+### Game catalogs and update monitoring
 
-> **Tip:** for saves to move between devices, pick the same core (emulator) for a system on every device. Different cores — for PS1 or N64, for example — store saves in different formats and under different names, so another core simply won't see them.
+Paste a public link, browse a collection and download selected games directly to your device or cloud.
 
-**Favorites** — enable in sync settings. Only favorite flags are synced, not play counts or play time. On Recalbox, changes are uploaded after reboot.
+- Download from public Yandex Disk, Mail.ru Cloud, pCloud, Nextcloud / ownCloud and Internet Archive links, as well as direct file links.
+- Select individual files and folders, extract selected games from ZIP archives, and unpack ZIP, 7z and RAR archives when the required tools are available.
+- Browse collections with `gamelist.xml` for artwork, descriptions and media without additional scraping. Collections without a ready-made game list are also supported.
+- Search games, filter by genre, player count and availability on the device, and sort by title, year or size.
+- View covers, images, videos, game descriptions and manuals; selectively download games and media.
+- Save links to favorite collections for quick access later.
+- Automatically monitor saved collections for new and updated games and receive notifications even when the web interface is closed (background monitoring excludes ZIP collections).
 
-**Game-based save filtering (experimental)** — off by default. In addition to system filtering, saves are not downloaded when the corresponding ROM is known to be absent. The filter does not delete cloud saves or block local save uploads.
+### Web interface management
 
-## Screenshots
+Manage your saves, game collections and Save Sync settings through the web interface from your computer, smartphone or tablet.
 
-![Web interface](screenshots/web-en.png)
+- View the list of devices running Save Sync and switch between them.
+- Browse saves by system and game, view sync status, in-game saves and save states.
+- Restore previous versions and conflict copies.
+- Start synchronization, monitor its status and view the log.
 
-![Game saves in the web interface](screenshots/save-back-en.jpg)
+## Your cloud, your choice
 
-![ROMs tab in the web interface](screenshots/roms-en.jpg)
+Your saves remain under your control. Save Sync uses the cloud storage of your choice via WebDAV through [rclone](https://rclone.org/).
 
-![A system in the ROMs tab](screenshots/roms-system-en.jpg)
-
-![Game catalog](screenshots/roms-catalog-en.jpg)
-
-![Control panel](screenshots/control-panel-en.jpg)
-
-## Supported clouds
-
-Any WebDAV-compatible storage works, including:
-
-- Yandex.Disk
-- Mail.ru Cloud
-- pCloud
-- Koofr
-- Nextcloud / ownCloud (bring your own server)
-- Fastmail Files
-- Mega
+Supported providers include Yandex Disk, Mail.ru Cloud, pCloud, Koofr, Nextcloud / ownCloud, Fastmail Files, Mega, and other WebDAV-compatible storage services.
 
 Yandex, Mail.ru, and Fastmail require an **app password** rather than your regular account password — the installer will tell you where to generate one for whichever service you pick.
 
-**Change the cloud** at any time without reinstalling — item 18 "Change cloud" in the control panel. The script checks the connection and offers two options:
+<a name="en-screenshots"></a>
 
-- **Make the cloud a copy of this device** — for the first device: the saves in the new cloud become the same as here
-- **Merge saves with the cloud** — for the other devices: others' saves are downloaded, ours are sent, nothing is deleted
+## Screenshots
 
-The old cloud is not changed, and its settings are kept in `rclone.conf.bak`. **Switch back to the previous cloud** without entering anything again:
+![Web interface](screenshots/web.png)
 
-- in the control panel — item 18 → "Go back to the previous one"
-- in the web interface — the "Settings" tab, first item "Cloud"
+![Saves](screenshots/save-back.jpg)
 
-The two clouds swap places, so you can switch between two services back and forth. Only the saves move: previous versions and conflict copies stay in the old cloud. The connection is checked first: if the previous cloud does not answer, nothing changes and the reason is shown in plain words. Switching from the web interface merges the saves with the cloud — nothing is deleted. The switch is not done while a sync or a download is running.
+![ROMs](screenshots/roms.jpg)
+
+![System](screenshots/roms-system.jpg)
+
+![Game catalog](screenshots/roms-catalog.jpg)
+
+![Control panel](screenshots/control-panel.jpg)
+
+<a name="en-installation"></a>
 
 ## Installation
+
+**Install → Connect → Play.** Install Save Sync on each device, configure the same cloud storage, then let it synchronize your progress. Use compatible ROMs and emulator cores across devices.
+
+Download the installer from [Releases](https://github.com/1DeX6/save-sync/releases).
 
 **1. Copy `install_sync.sh` onto your device**
 
@@ -553,7 +596,7 @@ Easiest way — over the network:
 \\knulli\share\system\     (KNULLI)
 \\recalbox\share\system\   (Recalbox)
 ```
-Or via FTP (login `root`, password `linux` for Batocera/KNULLI, `recalboxroot` for Recalbox), into the `system/` folder.
+Or via FTP (login `root`, password `linux` for Batocera/KNULLI, `recalboxroot` for Recalbox; if the password has not been changed), into the `system/` folder.
 
 **2. SSH into the device**
 ```bash
@@ -626,6 +669,52 @@ The first item of the "Settings" tab switches between the current and the previo
 
 The web interface takes commands only from its own page: another website open in the browser cannot control it.
 
+<a name="en-sync"></a>
+
+## How syncing works
+
+On every sync the device and the cloud are compared with how things looked last time, and only what changed is transferred:
+
+| What happened | What happens next |
+|---|---|
+| A save was changed on one device | the new version is uploaded to the cloud and downloaded to your other devices |
+| A save was deleted on one device | it is deleted from the cloud and from your other devices |
+| A save was changed on different devices | the newer version is kept |
+
+Before a save in the cloud is replaced or deleted, its previous version is moved to the `GameSaves_savesync/history` cloud folder — it can be restored (see "Previous versions of saves" below).
+
+**Turn on a device** — it pulls saves changed on other devices. If you played on another one, that progress is already here.
+
+**Exit a game** — sends what changed on this device and pulls what changed on others. How exactly depends on the "Sync" setting (control panel, item 9, or the web interface):
+
+| Mode | After a game |
+|---|---|
+| **Only when changed** (default) | if the saves on this device changed — a sync as in "After every game"; if they did not, the cloud is not contacted, and changes from other devices arrive at boot or after a game in which the saves change |
+| **After every game** | changes and deletions are sent and downloaded, without listing all cloud files. Good if you play on several devices |
+| **Full** | the whole list of cloud files is compared, including files added to the cloud by hand. The slowest |
+
+At boot and on a manual run the sync is always full.
+
+**Rename a save** — for example, the emulator shifted the save-state slots after one was deleted. A file from 1 MB is renamed right in the cloud, without sending it again.
+
+**Delete a save** — it's removed from the cloud on the next sync (for example when you exit a game), and from other devices on their next sync. Launch and quit any game to sync right away.
+
+**The same save changed on different devices** — the newer version is kept, and the older one can be stored as a copy in the `GameSaves_savesync/conflicts` cloud folder, named with the device and date, e.g. `snes/Zelda.srm.KNULLI-3f2a.2026-09-27_18-40-00`. Nothing is asked during the sync: a line about the conflict goes to the log, an on-screen notification appears (Batocera and KNULLI), and the "Saves" tab of the web interface shows a "Save conflicts" block where the other version can be restored or deleted. The restored version becomes the current one on all devices, and the current one is kept with the conflicts too, so the choice can be undone; if the game is running, exit it first. How many days such copies are kept is the "Conflict copies" setting (web interface or control panel): 3 days by default, 0 means don't keep. The age counts from the moment of the conflict, and old copies are removed during its sync by any device that keeps copies. A device set to 0 makes no copies and leaves the copies of other devices alone.
+
+**Which saves are synced** — only those of systems you play on this device: the system has ROMs here, or its saves are already on the device. Saves of other systems stay in the cloud and are not downloaded here; once ROMs appear, the system joins the next sync and the cloud saves come down first. Any system can be excluded manually, and systems whose saves exist only in the cloud are listed among the exclusions with an "only in the cloud" badge.
+
+**Previous versions of saves** — a previous version is kept for the chosen number of days (7 by default) and no more than the chosen number of versions of each file (3 by default); the rest are removed during a sync, once a day. Set it in the control panel (item 11 "Previous versions") or the web interface ("Previous versions of saves" and "Number of save versions"). Restore a version in the web interface: "Saves" tab → system → game → "Previous versions" → "Restore". The chosen version becomes the current one on all devices, and the current one is kept in the previous versions too.
+
+**A game left open** — when a game starts, the device leaves a mark in the cloud, and removes it when you exit the game. If the device was switched off mid-game, the mark stays: at boot the other devices show an on-screen warning (Batocera and KNULLI) like "⚠ Zelda (snes) was not closed on KNULLI-3f2a since 05.11 18:25", and the game is marked in the web interface. This does not stop the sync — it only tells you that the progress from that device may not have reached the cloud. The mark goes away when that device is switched on and syncs, or when the same game is started and closed on another device.
+
+> **Tip:** for saves to move between devices, pick the same core (emulator) for a system on every device. Different cores — for PS1 or N64, for example — store saves in different formats and under different names, so another core simply won't see them.
+
+**Favorites** — enable in sync settings. Only favorite flags are synced, not play counts or play time. On Recalbox, changes are uploaded after reboot.
+
+**Game-based save filtering (experimental)** — off by default. In addition to system filtering, saves are not downloaded when the corresponding ROM is known to be absent. The filter does not delete cloud saves or block local save uploads.
+
+<a name="en-roms"></a>
+
 ## ROMs in the web interface
 
 The "ROMs" tab shows for each system the number of games on the device and in the cloud; systems without games are not shown. A system opens as a catalog — with covers, search and filters, like a catalog from a link (see below). If a system has games both on the device and in the cloud, the "Device / Cloud" switch shows one side or the other: from the cloud the ticked games are downloaded to the device, from the device they are uploaded to the cloud, together with media and `gamelist.xml` entries.
@@ -647,6 +736,8 @@ Paste a link to a folder or a file — Save Sync shows what's inside, you pick w
 - Small files (up to 2 MB: catalog media, small ROMs) are downloaded three at a time, big files and archives to unpack one by one
 
 Available in the web interface and in the control panel ("Download from a public link").
+
+<a name="en-catalog"></a>
 
 ## Game catalog
 
@@ -671,6 +762,20 @@ If a link holds a game collection with a `gamelist.xml` (EmulationStation games 
 Enable periodic checks for a saved collection. Checks run in the background even when the web interface is closed. New or updated games trigger a notification and a bell with their count next to the saved link. Removed games are not included in this count.
 
 Monitoring settings show the interval, last check time and game count, and offer a manual check with cancellation and a reset of update marks. ZIP collections can be checked when opened, but do not support periodic background monitoring.
+
+## Switching clouds and returning
+
+**Change the cloud** at any time without reinstalling — item 18 "Change cloud" in the control panel. The script checks the connection and offers two options:
+
+- **Make the cloud a copy of this device** — for the first device: the saves in the new cloud become the same as here
+- **Merge saves with the cloud** — for the other devices: others' saves are downloaded, ours are sent, nothing is deleted
+
+The old cloud is not changed, and its settings are kept in `rclone.conf.bak`. **Switch back to the previous cloud** without entering anything again:
+
+- in the control panel — item 18 → "Go back to the previous one"
+- in the web interface — the "Settings" tab, first item "Cloud"
+
+The two clouds swap places, so you can switch between two services back and forth. Only the saves move: previous versions and conflict copies stay in the old cloud. The connection is checked first: if the previous cloud does not answer, nothing changes and the reason is shown in plain words. Switching from the web interface merges the saves with the cloud — nothing is deleted. The switch is not done while a sync or a download is running.
 
 ## Diagnostics
 
@@ -728,6 +833,8 @@ Recalbox:
 Type "yes" to confirm. The script asks whether to keep `sync.conf` for a later install, then stops the web interface and the sync and removes the `save_sync` folder, the game-exit hook, the autostart lines and the log. Your own lines in `custom.sh` / `custom_service` stay.
 
 Not removed: the saves and ROMs on the device, everything in the cloud, and `install_sync.sh` itself — delete it by hand if you like.
+
+<a name="en-faq"></a>
 
 ## FAQ
 
@@ -824,8 +931,12 @@ A file the cloud did not give is skipped and downloaded next time, the rest sync
 
 </details>
 
-## Credits
+## Feedback
 
-Built on top of [rclone](https://rclone.org/) for the actual WebDAV transfer work.
+Bug reports and feature suggestions are welcome via [Issues](https://github.com/1DeX6/save-sync/issues) and Pull Requests.
 
-Contributions, bug reports, and feature requests are welcome via Issues / Pull Requests.
+## License and credits
+
+Save Sync is released under the MIT license.
+
+WebDAV file transfers are powered by [rclone](https://rclone.org/).
