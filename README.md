@@ -20,9 +20,7 @@
 
 ## Начните играть на одном устройстве — продолжите на другом
 
-Играйте на одном устройстве и продолжайте на другом без ручного переноса сохранений. Используйте любое количество устройств в любом сочетании поддерживаемых систем.
-
-**Save Sync** объединяет игровые устройства на Batocera, KNULLI и Recalbox через ваше облако. Он автоматически синхронизирует игровой прогресс, помогает управлять коллекцией ROM и следить за обновлениями игровых сборников.
+**Save Sync** — инструмент автоматической облачной синхронизации игровых сохранений и управления игровыми коллекциями для устройств на **Batocera, KNULLI и Recalbox**.
 
 *Проверено: Batocera 43.1, Recalbox 10.1.1, KNULLI Scarab.*
 
@@ -44,16 +42,15 @@
 
 Сохранитесь, выйдите из игры и дождитесь завершения синхронизации. При следующем включении другого устройства изменённые сохранения будут загружены из облака.
 
-- **Автоматическая двусторонняя синхронизация** внутриигровых и быстрых сохранений при включении устройства и выходе из игры. Передаются изменения в обе стороны.
+- **Автоматическая двусторонняя синхронизация** внутриигровых и быстрых сохранений при включении устройства и выходе из игры.
 - **Синхронизация удалений:** удалённое сохранение исчезает из облака и с остальных устройств при их следующей синхронизации.
 - **Разрешение конфликтов:** если одно сохранение изменено на разных устройствах, остаётся более новая версия, а старую можно сохранить в конфликтной копии (по умолчанию 3 дня).
-- **История сохранений:** перед заменой или удалением облачного файла сохраняется его прежняя версия (по умолчанию 7 дней и до 3 версий каждого файла). Версии можно восстановить через веб-интерфейс.
+- **История сохранений:** перед заменой или удалением облачного файла сохраняется его прежняя версия (по умолчанию 7 дней и до 3 версий каждого файла).
 - **Выборочная синхронизация:** сохранения систем, в которые не играют на устройстве, остаются в облаке. Системы также можно исключать вручную.
 - **Экспериментальный фильтр по играм:** не скачивает сохранения, если ROM достоверно отсутствует на устройстве.
 - **Избранное:** синхронизация отметок избранных игр между устройствами.
 - **PortMaster:** автоматическая синхронизация сохранений портов без данных игр и настроек экрана.
 - **Незакрытые игры:** предупреждение, если прогресс с другого устройства мог не попасть в облако из-за незавершённой игровой сессии.
-- **Любое количество устройств** в любом сочетании поддерживаемых систем.
 
 ### Управление ROM и игровыми коллекциями
 
@@ -496,9 +493,7 @@ Save Sync распространяется под лицензией MIT.
 
 ## Play on one device. Continue on another.
 
-Play on one device and continue on another without manually transferring saves. Use any number of devices in any combination of supported systems.
-
-**Save Sync** connects your Batocera, KNULLI and Recalbox devices through your own cloud storage. It automatically syncs game progress, helps manage ROM collections and keeps track of collection updates.
+**Save Sync** is a tool for automatic cloud synchronization of game saves and game collection management for devices running **Batocera, KNULLI and Recalbox**.
 
 *Tested on: Batocera 43.1, Recalbox 10.1.1, KNULLI Scarab.*
 
@@ -520,16 +515,15 @@ Play on one device and continue on another without manually transferring saves. 
 
 Save, exit the game and wait for syncing to finish. Turn on another device to receive your updated saves.
 
-- **Automatic two-way synchronization** of in-game saves and save states on boot and game exit. Changes are transferred in both directions.
+- **Automatic two-way synchronization** of in-game saves and save states on boot and game exit.
 - **Deletion synchronization:** deleted saves are removed from the cloud and other devices during their next sync.
 - **Conflict resolution:** when the same save changes on different devices, the newer version wins and the older version can be kept as a conflict copy (3 days by default).
-- **Save history:** before a cloud file is replaced or deleted, its previous version is retained (7 days and up to 3 versions per file by default). Versions can be restored through the web interface.
+- **Save history:** before a cloud file is replaced or deleted, its previous version is retained (7 days and up to 3 versions per file by default).
 - **Selective synchronization:** saves for systems not played on the device remain in the cloud. Systems can also be excluded manually.
 - **Experimental per-game filter:** skips downloading saves when the corresponding ROM is confirmed absent from the device.
 - **Favorites:** synchronize favorite game flags across devices.
 - **PortMaster:** automatically sync port saves without game data or display settings.
 - **Games left open:** warnings when progress from another device may not have reached the cloud because a game session was not closed.
-- **Any number of devices** in any combination of supported systems.
 
 ### ROM and game collection management
 
