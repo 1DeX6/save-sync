@@ -2,13 +2,17 @@
 <p align="center"><img src="screenshots/save-logo.png" width="420" alt="Save Sync logo"></p>
 <h1 align="center">Save Sync</h1>
 
-![Version](https://img.shields.io/badge/version-1.6.1-blue)
-![Platform](https://img.shields.io/badge/platform-Batocera%20%7C%20KNULLI%20%7C%20Recalbox-orange)
-![License](https://img.shields.io/badge/license-MIT-green)
+<p align="center">
+  <img src="https://img.shields.io/badge/version-1.6.1-blue" alt="Version">
+  <img src="https://img.shields.io/badge/platform-Batocera%20%7C%20KNULLI%20%7C%20Recalbox-orange" alt="Platform">
+  <img src="https://img.shields.io/badge/license-MIT-green" alt="License">
+</p>
 
-[![Скачать Save Sync](https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-Save%20Sync-4CAF50?style=for-the-badge&logo=github)](https://github.com/1DeX6/save-sync/releases/latest)
+<p align="center">
+  <a href="https://github.com/1DeX6/save-sync/releases/latest"><img src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-Save%20Sync-4CAF50?style=for-the-badge&amp;logo=github" alt="Скачать Save Sync"></a>
+</p>
 
-**RU** · [English ↓](#english)
+<p align="center"><strong>RU</strong> · <a href="#english">English ↓</a></p>
 
 <p align="center">
   <a href="#ru-features">Возможности</a> · <a href="#ru-screenshots">Скриншоты</a> · <a href="#ru-installation">Установка</a> · <a href="#ru-sync">Синхронизация</a> · <a href="#ru-roms">ROM</a> · <a href="#ru-catalog">Каталоги игр</a> · <a href="#ru-faq">FAQ</a>
@@ -474,13 +478,17 @@ Save Sync распространяется под лицензией MIT.
 <p align="center"><img src="screenshots/save-logo.png" width="420" alt="Save Sync logo"></p>
 <h1 align="center">Save Sync</h1>
 
-![Version](https://img.shields.io/badge/version-1.6.1-blue)
-![Platform](https://img.shields.io/badge/platform-Batocera%20%7C%20KNULLI%20%7C%20Recalbox-orange)
-![License](https://img.shields.io/badge/license-MIT-green)
+<p align="center">
+  <img src="https://img.shields.io/badge/version-1.6.1-blue" alt="Version">
+  <img src="https://img.shields.io/badge/platform-Batocera%20%7C%20KNULLI%20%7C%20Recalbox-orange" alt="Platform">
+  <img src="https://img.shields.io/badge/license-MIT-green" alt="License">
+</p>
 
-[![Download Save Sync](https://img.shields.io/badge/Download-Save%20Sync-4CAF50?style=for-the-badge&logo=github)](https://github.com/1DeX6/save-sync/releases/latest)
+<p align="center">
+  <a href="https://github.com/1DeX6/save-sync/releases/latest"><img src="https://img.shields.io/badge/Download-Save%20Sync-4CAF50?style=for-the-badge&amp;logo=github" alt="Download Save Sync"></a>
+</p>
 
-[Русский ↑](#top) · **EN**
+<p align="center"><a href="#top">Русский ↑</a> · <strong>EN</strong></p>
 
 <p align="center">
   <a href="#en-features">Features</a> · <a href="#en-screenshots">Screenshots</a> · <a href="#en-installation">Installation</a> · <a href="#en-sync">Synchronization</a> · <a href="#en-roms">ROMs</a> · <a href="#en-catalog">Game catalogs</a> · <a href="#en-faq">FAQ</a>
