@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/1DeX6/save-sync/releases/latest"><img src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-Save%20Sync-8957E5?style=flat-square&amp;logo=github" height="26" alt="Скачать Save Sync"></a>
+  <a href="https://github.com/1DeX6/save-sync/releases/latest"><img src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-Save%20Sync-8957E5?style=flat-square&amp;logo=github" height="30" alt="Скачать Save Sync"></a>
 </p>
 
 <p align="center"><strong>RU</strong> · <a href="#english">English ↓</a></p>
@@ -486,7 +486,7 @@ Save Sync распространяется под лицензией MIT.
 </p>
 
 <p align="center">
-  <a href="https://github.com/1DeX6/save-sync/releases/latest"><img src="https://img.shields.io/badge/Download-Save%20Sync-8957E5?style=flat-square&amp;logo=github" height="26" alt="Download Save Sync"></a>
+  <a href="https://github.com/1DeX6/save-sync/releases/latest"><img src="https://img.shields.io/badge/Download-Save%20Sync-8957E5?style=flat-square&amp;logo=github" height="30" alt="Download Save Sync"></a>
 </p>
 
 <p align="center"><a href="#top">Русский ↑</a> · <strong>EN</strong></p>
