@@ -20,7 +20,9 @@
 
 ## Начните играть на одном устройстве — продолжите на другом
 
-**Save Sync** — инструмент автоматической облачной синхронизации игровых сохранений и управления игровыми коллекциями для устройств на **Batocera, KNULLI и Recalbox**.
+**Save Sync** — инструмент автоматической облачной синхронизации игровых сохранений и избранного, загрузки и выгрузки ROM, загрузки игр по публичным ссылкам и отслеживания обновлений игровых сборников для устройств на **Batocera**, **KNULLI** и **Recalbox**.
+
+Сохранитесь на одном устройстве и продолжите игру на другом без ручного переноса сохранений. Save Sync работает в фоновом режиме, не мешая игровому процессу. Управление доступно через центр управления по SSH и веб-интерфейс в браузере.
 
 *Проверено: Batocera 43.1, Recalbox 10.1.1, KNULLI Scarab.*
 
@@ -491,9 +493,11 @@ Save Sync распространяется под лицензией MIT.
   <a href="#en-features">Features</a> · <a href="#en-screenshots">Screenshots</a> · <a href="#en-installation">Installation</a> · <a href="#en-sync">Synchronization</a> · <a href="#en-roms">ROMs</a> · <a href="#en-catalog">Game catalogs</a> · <a href="#en-faq">FAQ</a>
 </p>
 
-## Play on one device. Continue on another.
+## Start playing on one device — continue on another
 
-**Save Sync** is a tool for automatic cloud synchronization of game saves and game collection management for devices running **Batocera, KNULLI and Recalbox**.
+**Save Sync** is a tool for automatic cloud synchronization of game saves and favorites, ROM uploads and downloads, downloading games from public links, and monitoring game collections for updates on devices running **Batocera**, **KNULLI**, and **Recalbox**.
+
+Save your progress on one device and continue playing on another without manually transferring saves. Save Sync runs in the background without interrupting gameplay. It can be managed through the SSH control menu or a browser-based web interface.
 
 *Tested on: Batocera 43.1, Recalbox 10.1.1, KNULLI Scarab.*
 
