@@ -21,21 +21,21 @@
 
 ## Начните играть на одном устройстве — продолжите на другом
 
-**Save Sync** — инструмент автоматической облачной синхронизации игровых сохранений и избранного, загрузки и выгрузки ROM, загрузки игр по публичным ссылкам и отслеживания обновлений игровых сборников для устройств на **Batocera**, **KNULLI** и **Recalbox**.
+**Save Sync** — бесплатный инструмент с открытым исходным кодом, который автоматически синхронизирует игровые сохранения между ретроигровыми устройствами под управлением **Batocera**, **KNULLI** и **Recalbox**.
 
-Сохранитесь на одном устройстве и продолжите игру на другом без ручного переноса сохранений. Save Sync работает в фоновом режиме, не мешая игровому процессу. Управление доступно через центр управления по SSH и веб-интерфейс в браузере.
+## Как это работает?
+
+Save Sync не требует главного устройства, NAS или выделенного сервера. Вместо этого он использует ваше собственное облачное хранилище через rclone (WebDAV) в качестве единого места хранения игровых сохранений.
+
+Скрипт устанавливается непосредственно на каждое игровое устройство. После первоначальной настройки он автоматически работает в фоновом режиме, синхронизируя сохранения при включении устройства и выходе из игры.
+
+Каждое устройство независимо взаимодействует с облачным хранилищем. Устройствам не нужно быть одновременно включёнными или находиться в одной локальной сети. Им достаточно иметь доступ к интернету в момент синхронизации.
+
+Вы можете использовать несколько устройств в любом сочетании поддерживаемых систем.
+
+Веб-интерфейс позволяет управлять сохранениями отдельных игр, переключаться между устройствами, отслеживать синхронизацию, управлять ROM-файлами и игровыми сборниками, изменять настройки и устанавливать обновления.
 
 *Проверено: Batocera 43.1, Recalbox 10.1.1, KNULLI Scarab.*
-
-## Почему Save Sync?
-
-**Настройте один раз — дальше просто играйте.** Save Sync работает автоматически в фоновом режиме, не требует сложной настройки и установки дополнительных приложений.
-
-**Свобода выбора устройств.** Используйте любое количество устройств в любом сочетании поддерживаемых систем.
-
-**Независимость устройств.** Не нужен отдельный сервер, NAS или постоянно включённый компьютер. Устройствам не обязательно быть онлайн одновременно.
-
-**Всё в одном месте.** Синхронизация сохранений, управление ROM, загрузка игровых сборников и отслеживание их обновлений объединены в одном инструменте.
 
 <a name="ru-features"></a>
 
@@ -497,21 +497,21 @@ Save Sync распространяется под лицензией MIT.
 
 ## Start playing on one device — continue on another
 
-**Save Sync** is a tool for automatic cloud synchronization of game saves and favorites, ROM uploads and downloads, downloading games from public links, and monitoring game collections for updates on devices running **Batocera**, **KNULLI**, and **Recalbox**.
+**Save Sync** is a free and open-source tool that automatically synchronizes game saves between retro gaming devices running **Batocera**, **KNULLI**, and **Recalbox**.
 
-Save your progress on one device and continue playing on another without manually transferring saves. Save Sync runs in the background without interrupting gameplay. It can be managed through the SSH control menu or a browser-based web interface.
+## How does it work?
+
+Save Sync does not require a host or master device, a NAS, or a dedicated server. Instead, it uses your own cloud storage via rclone (WebDAV) as a central location for game saves.
+
+The script is installed directly on each gaming device. After the initial setup, it runs automatically in the background, synchronizing saves at boot and when you exit a game.
+
+Each device interacts independently with the cloud storage. Devices do not need to be online at the same time or connected to the same local network. They only need internet access when synchronizing.
+
+You can use multiple devices in any combination of supported systems.
+
+The web interface lets you manage individual game saves, switch between devices, monitor synchronization, manage ROMs and game collections, change settings, and install updates.
 
 *Tested on: Batocera 43.1, Recalbox 10.1.1, KNULLI Scarab.*
-
-## Why Save Sync?
-
-**Set it up once, then just play.** Save Sync runs automatically in the background without requiring complex setup or additional applications.
-
-**Freedom to choose your devices.** Use any number of devices in any combination of supported systems.
-
-**Device independence.** No dedicated server, NAS or always-on computer is required. Your devices do not need to be online at the same time.
-
-**Everything in one place.** Save synchronization, ROM management, game collection downloads, and collection update monitoring are combined in one tool.
 
 <a name="en-features"></a>
 
